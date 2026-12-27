@@ -89,6 +89,36 @@ html, body {
     min-width: 0;
 }
 
+.connection-controls {
+    display: contents;
+}
+
+.connection-visibility-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.btn-connection-visibility {
+    height: 26px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-btn);
+    color: var(--text-secondary);
+    font-family: var(--font);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+}
+
+.btn-connection-visibility:hover {
+    background: var(--bg-btn-hover);
+    color: var(--text-primary);
+}
+
 .topbar.is-connected .topbar-center {
     flex: 0 0 auto;
     justify-content: flex-end;
@@ -100,6 +130,12 @@ html, body {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;
+}
+
+.hidden-badge-slot {
+    display: flex;
+    align-items: center;
     flex-shrink: 0;
 }
 
@@ -255,7 +291,7 @@ html, body {
 
 /* ==================== BUS SELECTOR (INLINE IN TOPBAR) ==================== */
 .bus-bar {
-    flex: 1 1 0;
+    flex: 0 1 auto;
     min-width: 0;
     display: flex;
     align-items: center;
@@ -964,15 +1000,6 @@ html, body {
     border-left: 1px solid var(--border);
 }
 
-.macro-bar-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    flex-shrink: 0;
-}
-
 .macro-list {
     display: flex;
     align-items: center;
@@ -1282,9 +1309,6 @@ html, body {
         max-width: none;
     }
 
-    .macro-bar-label {
-        display: none;
-    }
 }
 
 @media (max-width: 400px) {
