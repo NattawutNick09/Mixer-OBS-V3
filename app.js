@@ -331,6 +331,7 @@ function toggleConnectionControlsVisibility() {
 
     const isHidden = controls.classList.toggle('hidden');
     button.textContent = isHidden ? 'Show' : 'Hide';
+    button.setAttribute('aria-pressed', String(isHidden));
 }
 
 function resetUI() {
