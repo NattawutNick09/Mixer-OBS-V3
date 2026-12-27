@@ -324,6 +324,15 @@ function setStatus(state) {
     }
 }
 
+function toggleConnectionControlsVisibility() {
+    const controls = document.getElementById('connection-controls');
+    const button = document.getElementById('btn-connection-visibility');
+    if (!controls || !button) return;
+
+    const isHidden = controls.classList.toggle('hidden');
+    button.textContent = isHidden ? 'Show' : 'Hide';
+}
+
 function resetUI() {
     channels = [];
     activeBus = BUS_MAIN;
@@ -564,7 +573,7 @@ function updateHiddenBadge() {
         badge.id = 'hidden-badge';
         badge.className = 'hidden-badge';
         badge.onclick = openHiddenModal;
-        document.querySelector('.topbar-right').prepend(badge);
+        document.getElementById('hidden-badge-slot')?.append(badge);
     }
     badge.innerHTML = `<span class="hb-count">${count}</span> ซ่อนอยู่`;
 }
@@ -950,7 +959,7 @@ function renderBusBar() {
 
     const addBtn = document.createElement('button');
     addBtn.className = 'bus-add-btn';
-    addBtn.textContent = '+ เพิ่ม Bus';
+    addBtn.textContent = 'เพิ่ม';
     addBtn.onclick = openBusModal;
     tabsEl.appendChild(addBtn);
 
